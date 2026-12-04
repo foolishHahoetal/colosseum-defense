@@ -1045,7 +1045,73 @@ function buildWave(r){
   return list;
 }
 
+const SAVE_KEY='colosseum_save_v1';
+function clearRun(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+function saveRun(){
+  if(!S||S.over){clearRun();return}
+  try{
+    const data={
+      diff:S.diff,r:S.r,gold:S.gold,gems:S.gems,tickets:S.tickets,
+      tierUp:S.tierUp,miniBracket:S.miniBracket,secretJackpot:S.secretJackpot,
+      interestRate:S.interestRate,spd:S.spd,
+      us:S.us,cards:S.cards,lounge:S.lounge,cid:S.cid,en:S.en,q:S.q,
+      phase:S.phase,rt:S.rt,prepT:S.prepT,totalQ:S.totalQ,msg:S.msg,
+      gotIdx:S.got.map(a=>AUG.indexOf(a)).filter(i=>i>=0),
+      needAug:($('ag').style.display==='flex'),
+      selIds:S.selIds,merges:S.merges,reelCur:S.reelCur,reelLock:S.reelLock,
+      hasSpun:S.hasSpun,claimed:S.claimed,
+      seen:S.seen.map(x=>[...x]),seenH:[...S.seenH],
+      A:S.A
+    };
+    localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+  }catch(e){}
+}
+function loadRun(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return false;
+    const d=JSON.parse(raw);
+    if(!d||!d.r||d.over)return false;
+    curDiff=Math.max(0,Math.min(2,Number(d.diff)||0));
+    S={
+      diff:curDiff,
+      r:d.r,gold:d.gold??100,gems:d.gems??10,tickets:d.tickets??0,
+      rtkt:relTkt,htkt:heroTkt,
+      tierUp:Array.isArray(d.tierUp)?d.tierUp:[0,0,0,0,0],
+      miniBracket:d.miniBracket??-1,secretJackpot:!!d.secretJackpot,
+      interestRate:d.interestRate??0.10,spd:d.spd||1,
+      us:Array.isArray(d.us)?d.us:[],cards:Array.isArray(d.cards)?d.cards:[],
+      lounge:Array.isArray(d.lounge)?d.lounge:[],cid:d.cid||0,
+      en:Array.isArray(d.en)?d.en:[],q:Array.isArray(d.q)?d.q:[],
+      fx:[],pops:[],sparks:[],shake:0,sp:0,pause:0,
+      phase:d.phase||'prep',rt:d.rt||0,prepT:d.prepT||0,totalQ:d.totalQ||0,over:0,
+      msg:d.msg||`💾 ${d.r}라운드 진행 내역을 이어서 시작합니다!`,
+      got:Array.isArray(d.gotIdx)?d.gotIdx.map(i=>AUG[i]).filter(Boolean):[],
+      selIds:Array.isArray(d.selIds)?d.selIds:[],merges:d.merges||0,
+      reelCur:Array.isArray(d.reelCur)?d.reelCur:[0,1,2],
+      reelLock:Array.isArray(d.reelLock)?d.reelLock:[false,false,false],
+      hasSpun:!!d.hasSpun,claimed:d.claimed||{},
+      seen:Array.isArray(d.seen)&&d.seen.length===5?d.seen.map(a=>new Set(a)):[new Set(),new Set(),new Set(),new Set(),new Set()],
+      seenH:new Set(d.seenH||[]),
+      A:d.A||{atk:1,as:1,hp:1,kg:1,rb:0,cost:50,luck:0,t:[1,1,1,1,1]}
+    };
+    S._synIds=new Set(activeHiddenSynergies().map(x=>x.id));
+    $('ov').style.display=$('ag').style.display='none';
+    $('spd').textContent=`⏩ ${S.spd}x`;
+    document.querySelectorAll('.reel').forEach((el,i)=>{
+      el.classList.remove('win','sp','lock');
+      if(S.reelLock[i])el.classList.add('lock');
+      setReelImg(el,S.reelCur[i]??(i%5),0);
+    });
+    renderPreview();
+    renderCards();
+    if(d.needAug)openAug();
+    showToast(`<span>💾 ${S.r}라운드 진행 내역을 불러왔습니다!</span>`);
+    return true;
+  }catch(e){return false}
+}
 function init(){
+  clearRun();
   S={
     diff:curDiff,
     r:1,gold:100,gems:10,tickets:0,rtkt:relTkt,htkt:heroTkt,tierUp:[0,0,0,0,0],miniBracket:-1,secretJackpot:false,interestRate:0.10,spd:1,us:[],cards:[],lounge:[],cid:0,en:[],fx:[],pops:[],sparks:[],shake:0,q:[],
@@ -1386,7 +1452,7 @@ function hit(e,d,crit=false){
 }
 function fx(a,b,c,ut=-1){S.fx.push({x:a.x,y:a.y-16,tx:b.x,ty:b.y-12,l:.18,c,r:0,ut})}
 function end(w,reason='wipe'){
-  S.over=1;
+  S.over=1;clearRun();
   let extra='';
   if(w&&S.diff===0&&unlockedDiff<1){unlockedDiff=1;saveUnlock();extra=' · 🔥 하드 난이도 해금!'}
   else if(w&&S.diff===1&&unlockedDiff<2){unlockedDiff=2;saveUnlock();extra=' · 💀 지옥 난이도 해금!'}
@@ -2225,7 +2291,8 @@ $('loungeBtn').onclick=()=>{renderLounge();$('loungeModal').style.display='flex'
 $('loungeClose').onclick=()=>{$('loungeModal').style.display='none'};
 $('loungeModal').onclick=e=>{if(e.target===$('loungeModal'))$('loungeModal').style.display='none'};
 
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{init();requestAnimationFrame(loop)});else{init();requestAnimationFrame(loop)}
+const bootGame=()=>{if(!loadRun())init();requestAnimationFrame(loop);setInterval(saveRun,1500);window.addEventListener('beforeunload',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootGame);else bootGame()
 </script>
 </body>
 </html>
