@@ -189,17 +189,18 @@ button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bo
 #codexHead,#questHead,#diffHead,#shopHead,#loungeHead,#heroHead,#relicHead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(180deg,#9a4a35,#7c3523);color:#fef3c7;border-bottom:2px solid #d4a359}
 #codexHead h3,#questHead h3,#diffHead h3,#shopHead h3,#loungeHead h3,#heroHead h3,#relicHead h3{margin:0;font-size:14.5px;font-weight:800}
 #codexClose,#questClose,#diffClose,#shopClose,#loungeClose,#heroClose,#relicClose{background:#ffe4e6;color:#9f1239;border:1px solid #fda4af;padding:4px 10px;border-radius:6px;font-size:11.5px}
-#codexTabs,#shopTabs{display:flex;gap:4px;padding:8px 12px 0;background:#f3e1c8;border-bottom:1.5px solid var(--bd)}
-.ctab,.stab{flex:1;background:#e8d0b0;color:#6e4e35;border:1px solid #d4aa72;border-bottom:0;border-radius:7px 7px 0 0;padding:7px 6px;font-size:12px;font-weight:800}
+#codexTabs,#shopTabs{flex-shrink:0;display:flex;gap:4px;padding:8px 10px 0;background:#f3e1c8;border-bottom:1.5px solid var(--bd);overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;cursor:grab}
+#codexTabs::-webkit-scrollbar,#shopTabs::-webkit-scrollbar{display:none}
+.ctab,.stab{flex:1 0 auto;background:#e8d0b0;color:#6e4e35;border:1px solid #d4aa72;border-bottom:0;border-radius:7px 7px 0 0;padding:7px 8px;font-size:11.5px;font-weight:800}
 .ctab.act,.stab.act{background:var(--pn);color:#9a4a18;border-color:#c88a36}
-#codexBody,#questBody,#diffBody,#shopBody,#loungeBody,#heroBody,#relicBody{flex:1 1 auto;min-height:0;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;display:block;font-size:12.5px}
+#codexBody,#questBody,#diffBody,#shopBody,#loungeBody,#heroBody,#relicBody{flex:1 1 auto;min-height:0;padding:12px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;display:block;font-size:12.5px}
 #codexBody>*,#questBody>*,#diffBody>*,#shopBody>*,#loungeBody>*,#heroBody>*,#relicBody>*{margin-bottom:8px}
 .cx-card,.gacha-card,.up-row,.q-item,.rel-top,.rel-card,.df-btn{background:#fffdf9;border:1px solid #e2c398;border-radius:9px;padding:9px 11px;box-shadow:0 2px 0 #ebd4b4}
 .cx-formula{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px;background:#faeedc;border:1px dashed #c88a36;border-radius:7px;font-weight:800;font-size:12px}
 .cx-pill{padding:3px 7px;border-radius:5px;color:#fff;font-size:11px}
 .cx-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fffdf9;border:1px solid #e2c398;border-radius:9px}
 .cx-row img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated;background:#faeedc;border-radius:7px;border:1px solid #d4aa72;padding:2px}
-.cx-meta{flex:1}
+.cx-meta{flex:1;min-width:0;word-break:keep-all}
 .cx-name{font-weight:800;font-size:13px;color:var(--fg)}
 .cx-desc{font-size:11.5px;color:var(--mut);margin-top:2px}
 
@@ -214,13 +215,13 @@ button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bo
   #gemPlaque,#tktPlaque{height:28px;width:72px}
   #gemPlaque .gp-val,#tktPlaque .gp-val{left:24px;right:18px;font-size:10px}
   .arena-hud-badge{top:18px !important;padding:3px 8px !important;font-size:11px !important}.hr-grid,.ut-grid,.rel-grid{grid-template-columns:1fr}}
-.hr-row,.hr-card{display:flex;flex-direction:column;gap:6px;background:#fffdf9;border:1px solid #e2c398;border-radius:9px;padding:8px 9px}
+.hr-row,.hr-card{min-width:0;display:flex;flex-direction:column;gap:6px;background:#fffdf9;border:1px solid #e2c398;border-radius:9px;padding:8px 9px}
 .hr-row.ok{border-color:#10b981;background:#ecfdf5}
 .hr-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .hr-res{display:flex;align-items:center;gap:7px;min-width:0}
 .hr-res img{width:34px;height:34px;image-rendering:pixelated;border-radius:6px;background:#faeedc;border:1px solid #d4a359;padding:2px;flex-shrink:0}
 .hr-rname{font-size:12.5px;font-weight:800;color:#3b2416;line-height:1.15}
-.hr-rsub{font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-rsub{font-size:10px;color:var(--mut);white-space:normal;word-break:keep-all;line-height:1.3}
 .hr-mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:4px}
 .hr-mat{display:flex;align-items:center;gap:5px;padding:3px 5px;border-radius:6px;border:1.5px solid var(--mc,#d4aa72);background:#faeedc;color:#4a2f1d;font-size:9.5px;font-weight:700;line-height:1.15;opacity:.82}
 .hr-mat.met,.hr-mat.ok{opacity:1;border-color:#10b981;background:#d1fae5;color:#064e3b}
@@ -233,7 +234,7 @@ button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bo
 .ut-sec{margin-bottom:8px;border:1px solid #e2c398;border-radius:9px;overflow:hidden;background:#fffdf9}
 .ut-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:#faeedc;font-weight:800;font-size:12.5px;cursor:pointer;color:var(--fg)}
 .ut-grid{padding:8px}
-.ut-card{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--tc);border-radius:7px;padding:6px 8px}
+.ut-card{min-width:0;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--tc);border-radius:7px;padding:6px 8px}
 .ut-card img{width:38px;height:38px;image-rendering:pixelated;background:#faeedc;border-radius:6px;border:1px solid #e2c398;padding:2px;flex-shrink:0}
 
 .q-item,.up-row,.df-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;color:var(--fg)}
@@ -548,7 +549,6 @@ button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bo
         <button class="ctab" data-tab="trans">🔥 초월 조합식</button>
         <button class="ctab" data-tab="synergy">✨ 히든 시너지</button>
         <button class="ctab" data-tab="units">⚔️ 영웅 도감</button>
-        <button class="ctab" data-tab="monsters">👹 몬스터 도감</button>
       </div>
       <div id="codexBody"></div>
     </div>
@@ -1001,7 +1001,7 @@ const SKILLS=[
 ];
 const LN=NAMES[3],HN=NAMES[4];
 const TN=['일반','희귀','레어','전설','히든','초월'];
-const DM=[1,3.5,12,40,130,420],HM=[1,2.5,6,15,40,120];
+const DM=[1,3.5,12,40,130,315],HM=[1,2.5,6,15,40,90];
 const TC=['#9aa5b1','#5ac8fa','#ffd34e','#ff7ad9','#ff9436','#ff3b6b'];
 const SELL=[15,40,120,400,1500,5000],SZ=[44,48,54,60,70,78],MAXC=15;
 const maxCards=()=>MAXC+Math.round(relicSum('maxc'));
@@ -1500,38 +1500,38 @@ const HIDDEN_RECIPES=HIDDEN_HEROES;
 const TRANSCENDENT_HEROES=[
   {t:0,n:'천무검황',reqH:[0,5,10],
     d:'⚔️ 천무단공검: 360° 광역 참격(반경 90) + 40% 흡혈 + 50% 2.5배 치명',
-    pd:'✨ 패시브 [검황의 투기]: 아군 전체 공격력 +25% · 치명타 +15%',
-    pas:{atk:.25,crit:.15},
+    pd:'✨ 패시브 [검황의 투기]: 아군 전체 공격력 +19% · 치명타 +11%',
+    pas:{atk:.19,crit:.11},
     pal:{trim:'#fde047',arm1:'#7f1d1d',arm2:'#3b0712',cape1:'#dc2626',cape2:'#5c0a1a'}},
   {t:1,n:'성휘신궁',reqH:[1,6,16],
     d:'🏹 성휘유성우: 최대 8명 동시 관통 사격 + 3초 빙결·화상',
-    pd:'✨ 패시브 [별빛 가호]: 아군 전체 공격속도 +25% · 사거리 +30',
-    pas:{as:.25,rg:30},
+    pd:'✨ 패시브 [별빛 가호]: 아군 전체 공격속도 +19% · 사거리 +22',
+    pas:{as:.19,rg:22},
     pal:{trim:'#7dd3fc',arm1:'#1e3a8a',arm2:'#0f172a',cape1:'#0284c7',cape2:'#0c4a6e'}},
   {t:2,n:'영원수호신',reqH:[2,7,17],
     d:'🛡️ 불멸의 진법: 3초마다 아군 25% 회복 + 적 3.5초 둔화·1.2초 기절',
-    pd:'✨ 패시브 [절대 성역]: 아군 체력 +40% · 피격감소 20% · 초당 2.5% 회복',
-    pas:{hp:.40,def:.20,reg:.025},
+    pd:'✨ 패시브 [절대 성역]: 아군 체력 +30% · 피격감소 15% · 초당 1.9% 회복',
+    pas:{hp:.30,def:.15,reg:.019},
     pal:{trim:'#fef08a',arm1:'#eab308',arm2:'#713f12',cape1:'#f59e0b',cape2:'#78350f'}},
   {t:3,n:'창세마도황',reqH:[3,8,18],
     d:'☄️ 창세 대붕괴: 초대형(110) 성운 폭발 + 5초 화상 + 1.5초 기절',
-    pd:'✨ 패시브 [마력 공명]: 아군 전체 치명타 피해 +60% · 광역 반경 +25',
-    pas:{cdmg:.60,aoe:25},
+    pd:'✨ 패시브 [마력 공명]: 아군 전체 치명타 피해 +45% · 광역 반경 +19',
+    pas:{cdmg:.45,aoe:19},
     pal:{trim:'#e879f9',arm1:'#4c1d95',arm2:'#1e1b4b',cape1:'#9333ea',cape2:'#3b0764'}},
   {t:4,n:'뇌룡창제',reqH:[4,9,19],
     d:'⚡ 뇌룡승천격: 최대 9명 연쇄 뇌격 + 1.4초 기절 + 30% 흡혈',
-    pd:'✨ 패시브 [용뢰의 맹세]: 보스·준보스 피해 +35% · 체력 8% 이하 즉사 처형',
-    pas:{boss:.35,killExec:.08},
+    pd:'✨ 패시브 [용뢰의 맹세]: 보스·준보스 피해 +26% · 체력 6% 이하 즉사 처형',
+    pas:{boss:.26,killExec:.06},
     pal:{trim:'#fde047',arm1:'#0f766e',arm2:'#042f2e',cape1:'#14b8a6',cape2:'#115e59'}},
   {t:0,n:'심연의 사신',reqH:[13,15,21],
     d:'💀 사신의 심판: 광역 암흑 참격 + 6초 화상 + 타격 시 15% 💎+2 강탈',
-    pd:'✨ 패시브 [사신의 계약]: 낮은 체력 적 피해 +20% · 아군 전체 흡혈 +8%',
-    pas:{exec:.20,ls:.08},
+    pd:'✨ 패시브 [사신의 계약]: 낮은 체력 적 피해 +15% · 아군 전체 흡혈 +6%',
+    pas:{exec:.15,ls:.06},
     pal:{trim:'#f43f5e',arm1:'#18181b',arm2:'#09090b',cape1:'#881337',cape2:'#27272a'}},
   {t:3,n:'황금신제 미다스',reqH:[12,14,20],
     d:'👑 황금의 심판: 골드 4% 추가피해 + 광역 화염 + 타격 시 35% +30G',
-    pd:'✨ 패시브 [황금 제국령]: 라운드 +120G · 이자한도 +50G · 아군 공·체 +18%',
-    pas:{rgold:120,intCap:50,atk:.18,hp:.18},
+    pd:'✨ 패시브 [황금 제국령]: 라운드 +90G · 이자한도 +38G · 아군 공·체 +14%',
+    pas:{rgold:90,intCap:38,atk:.14,hp:.14},
     pal:{trim:'#ffffff',arm1:'#f59e0b',arm2:'#92400e',cape1:'#fbbf24',cape2:'#b45309'}}
 ];
 TRANSCENDENT_HEROES.forEach((th,idx)=>{
@@ -2220,7 +2220,7 @@ function renderCodex(){
                 <img src="${rec.url}" alt="${rec.n}">
                 <div style="min-width:0">
                   <div class="hr-rname">${rec.n}</div>
-                  <div class="hr-rsub">${rec.d.split(':')[0]}</div>
+                  <div class="hr-rsub">공격 ${Math.round(T[rec.t].dmg*DM[4])} · 체력 ${Math.round(T[rec.t].hp*HM[4])} · ${rec.d.split(':')[0]}</div>
                   <div style="font-size:9.5px;color:#b45309;font-weight:700">${HIDDEN_SYNERGIES.filter(sy=>sy.h.includes(idx)).map(sy=>sy.i+sy.n).join(' ')}${TRANSCENDENT_HEROES.filter(th=>th.reqH.includes(idx)).map(th=>' · 🔥'+th.n).join('')}</div>
                 </div>
               </div>
@@ -2243,7 +2243,7 @@ function renderCodex(){
               <img src="${th.url}" alt="${th.n}" style="border-color:#ff3b6b">
               <div style="min-width:0">
                 <div class="hr-rname">[초월] ${th.n}</div>
-                <div class="hr-rsub" style="white-space:normal">${th.d}</div>
+                <div class="hr-rsub" style="white-space:normal">공격 ${Math.round(T[th.t].dmg*DM[5])} · 체력 ${Math.round(T[th.t].hp*HM[5])} · ${th.d}</div>
                 <div style="font-size:10.5px;color:#9f1239;font-weight:800;margin-top:2px">${th.pd}</div>
               </div>
             </div>
@@ -2301,9 +2301,9 @@ function renderCodex(){
       ${tiers.map(tr=>{
         const open=unitTier===0||unitTier===tr.k;
         const items=tr.k===5
-          ? TRANSCENDENT_HEROES.map(th=>({img:th.url,name:th.n,sub:`${T[th.t].e} ${T[th.t].n} · ${th.d} · ${th.pd}`}))
+          ? TRANSCENDENT_HEROES.map(th=>({img:th.url,name:th.n,sub:`${T[th.t].e} ${T[th.t].n} · 공격 ${Math.round(T[th.t].dmg*DM[5])} · 체력 ${Math.round(T[th.t].hp*HM[5])} · ${th.d} · ${th.pd}`}))
           : tr.k===4
-          ? HIDDEN_HEROES.map(hh=>({img:hh.url,name:hh.n,sub:`${T[hh.t].e} ${T[hh.t].n} · ${hh.d}`}))
+          ? HIDDEN_HEROES.map(hh=>({img:hh.url,name:hh.n,sub:`${T[hh.t].e} ${T[hh.t].n} · 공격 ${Math.round(T[hh.t].dmg*DM[4])} · 체력 ${Math.round(T[hh.t].hp*HM[4])} · ${hh.d}`}))
           : T.map((t,i)=>({img:t.urls[tr.k],name:NAMES[tr.k][i],sub:`공격 ${Math.round(t.dmg*DM[tr.k])} · 체력 ${Math.round(t.hp*HM[tr.k])} · ${SKILLS[tr.k][i]}`}));
         return `<div class="ut-sec">
           <div class="ut-head" data-ut="${tr.k}">
@@ -2325,22 +2325,6 @@ function renderCodex(){
       unitTier=(unitTier===v&&v!==0)?-1:v;
       renderCodex();
     });
-  }else{
-    const mInfo={
-      goblin:'1라운드부터 등장 · 빠른 이동 속도로 몰려오는 척후병',
-      orc:'2라운드부터 등장 · 높은 체력과 강한 근접 공격을 가진 전사',
-      skeleton:'4라운드부터 등장 · 먼 거리에서 뼈 화살을 쏘는 원거리 적',
-      knight:'7라운드부터 등장 · 단단한 철갑으로 무장한 정예 광전사',
-      boss:'10라운드마다 등장 · 거대한 몸집과 막강한 공격력을 지닌 보스'
-    };
-    b.innerHTML=Object.values(MONSTERS).map(m=>`
-      <div class="cx-row">
-        <img src="${m.url}" alt="${m.n}">
-        <div class="cx-meta">
-          <div class="cx-name">${m.n} [${m.tag}]</div>
-          <div class="cx-desc">${mInfo[m.k]||''} (이속 ${m.spd} · 사거리 ${m.rg})</div>
-        </div>
-      </div>`).join('');
   }
 }
 $('bookBtn').onclick=()=>{renderCodex();$('codex').style.display='flex'};
@@ -2692,6 +2676,14 @@ const bootGame=()=>{
   setInterval(saveRun,1500);
   window.addEventListener('beforeunload',saveRun);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
+  ['codexTabs','shopTabs','previewList'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    let down=false,sx=0,sl=0,moved=false;
+    el.addEventListener('mousedown',e=>{down=true;moved=false;sx=e.pageX;sl=el.scrollLeft});
+    window.addEventListener('mousemove',e=>{if(!down)return;const dx=e.pageX-sx;if(Math.abs(dx)>4)moved=true;el.scrollLeft=sl-dx});
+    window.addEventListener('mouseup',()=>{down=false});
+    el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  });
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootGame);else bootGame()
 </script>
