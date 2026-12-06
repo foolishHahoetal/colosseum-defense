@@ -44,7 +44,8 @@ body{display:flex;justify-content:center;padding:8px 8px 20px}
   #r{font-size:12px}
   .reel{width:42px !important;height:42px !important}
   .reel img{width:32px !important;height:32px !important}
-  #spin{height:42px !important}
+  #spin{height:44px !important;flex:1 1 auto !important}
+  #sub button.sp-btn{height:42px !important}
 }
 #phaseBadge.prep{background:#4d3818;color:#fde047;border:1px solid #b4822c}
 #phaseBadge.battle{background:#521822;color:#fda4af;border:1px solid #be123c}
@@ -104,7 +105,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bottom:3px solid #261810}
 
 /* 12553.png Slot Machine Row: Cream-Gold Chamfered Summon Banner + Framed Pixel Heroes */
-#slot{display:flex;gap:8px;align-items:center;background:linear-gradient(180deg,#3d2e27,#291e1a);border:2px solid #6b492c;border-radius:10px;padding:7px 9px;box-shadow:0 4px 0 #18110e}
+#slot{display:flex;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#3d2e27,#291e1a);border:2px solid #6b492c;border-radius:10px;padding:7px 10px;box-shadow:0 4px 0 #18110e}
 #slotReels{display:flex;gap:6px;background:transparent;padding:0;border:0}
 .reel{width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(180deg,#fdf5e6 0%,#edd2aa 100%);border:2.5px solid #6b4423;border-radius:8px;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #c49862,0 2px 0 #26160a;overflow:hidden;position:relative;cursor:pointer}
 .reel img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated;transition:transform .12s;filter:drop-shadow(0 2px 1px rgba(45,25,10,.35))}
@@ -261,13 +262,13 @@ button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bo
 #startBtn::before{display:none !important}
 #startBtn .sp-img{height:64px;width:auto;display:block;pointer-events:none}
 #startBtn .sp-badge{position:static;background:linear-gradient(180deg,#4a2c18,#26150b);color:#fde047;font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;border:2px solid #d4a359;box-shadow:0 2px 4px rgba(0,0,0,.45);text-shadow:0 1px 0 #1e0536;display:none;flex-shrink:0;pointer-events:none;white-space:nowrap}
-#spin{background:transparent !important;border:0 !important;padding:0 !important;clip-path:none !important;height:48px !important;flex:1;position:relative;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45)) !important}
+#spin{background:transparent !important;border:0 !important;padding:0 !important;clip-path:none !important;height:52px !important;flex:0 1 220px;min-width:0;position:relative;display:flex;align-items:center;justify-content:flex-end;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45)) !important}
 #spin::before{display:none !important}
-#spin .sp-img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+#spin .sp-img{width:100%;height:100%;object-fit:contain;object-position:right center;display:block;pointer-events:none}
 #spin .sp-badge{position:absolute;top:-5px;right:6px;background:#b45309;color:#fef08a;font-size:10px;font-weight:900;padding:1px 7px;border-radius:999px;border:1.5px solid #fde047;display:none}
-#sub button.sp-btn{background:transparent !important;clip-path:none !important;padding:0 !important;height:44px !important;width:100% !important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) !important;position:relative}
+#sub button.sp-btn{background:transparent !important;clip-path:none !important;padding:0 !important;height:48px !important;width:100% !important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) !important;position:relative}
 #sub button.sp-btn::before{display:none !important}
-#sub button.sp-btn img.sp-img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+#sub button.sp-btn img.sp-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 #sub .sp-cnt{position:absolute;top:1px;right:4px;background:#ef4444;color:#fff;font-size:9.5px;font-weight:900;padding:1px 5px;border-radius:999px;border:1.5px solid #fef08a;display:none}
 #goldPlaque{position:relative;display:inline-flex;align-items:center;justify-content:center;height:40px;width:108px;flex-shrink:0}
 #goldPlaque img{width:100%;height:100%;object-fit:contain;display:block}
