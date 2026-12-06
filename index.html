@@ -301,6 +301,17 @@ button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bo
 .set-acts{display:flex;gap:8px;margin-top:4px}
 .set-acts button{flex:1;background:transparent !important;border:0 !important;padding:0 !important;height:46px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 .set-acts button img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+
+#amModal{position:fixed;inset:0;background:rgba(15,10,8,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+#amBox{width:100%;max-width:380px;background:#fff9f0;color:#3b2416;border:2px solid #d4a359;border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden}
+#amHead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(180deg,#9a4a35,#7c3523);color:#fef3c7;border-bottom:2px solid #d4a359}
+#amHead h3{margin:0;font-size:15px;font-weight:800}
+#amClose{background:#ffe4e6;color:#9f1239;border:1px solid #fda4af;padding:4px 10px;border-radius:6px;font-size:11.5px}
+#amBody{padding:14px;display:flex;flex-direction:column;gap:9px}
+.am-opt{width:100%;text-align:left;padding:11px 13px;border-radius:9px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1.5px solid #d4a359;border-bottom:3px solid #9a6e32}
+.am-opt.same{background:linear-gradient(180deg,#ecfdf5,#d1fae5);color:#064e3b;border-color:#10b981;border-bottom-color:#047857}
+.am-opt.free{background:linear-gradient(180deg,#f5f3ff,#ede9fe);color:#4c1d95;border-color:#8b5cf6;border-bottom-color:#6d28d9}
+.am-opt small{font-size:11px;opacity:.85;font-weight:600}
 </style>
 </head>
 <body>
@@ -470,6 +481,26 @@ button.s{background:#4a3428;color:var(--fg);border:1.5px solid #75533a;border-bo
     </div>
   </div>
   
+  
+  <div id="amModal">
+    <div id="amBox">
+      <div id="amHead">
+        <h3>🔀 자동 합성 방식 선택</h3>
+        <button id="amClose">닫기 ✕</button>
+      </div>
+      <div id="amBody">
+        <div style="font-size:11.5px;color:#7d5d43;font-weight:700">※ 희귀 등급까지만 자동 합성되며, 레어 이상은 보존됩니다.</div>
+        <button id="amSameBtn" class="am-opt same">
+          <span>✨ 동일 캐릭 자동 합성</span>
+          <small>같은 병종 3장 → 동일 병종 상위 등급</small>
+        </button>
+        <button id="amFreeBtn" class="am-opt free">
+          <span>🎲 랜덤 3개 자동 합성</span>
+          <small>같은 등급 아무 3장 → 랜덤 병종 상위 등급</small>
+        </button>
+      </div>
+    </div>
+  </div>
   <div id="settingsModal">
     <div id="settingsBox">
       <div id="settingsHead">
@@ -2082,30 +2113,57 @@ function loop(ts){
 $('spin').onclick=spin;
 $('startBtn').onclick=startBattle;
 $('spd').onclick=()=>{S.spd=S.spd%3+1;$('spd').querySelector('img').src=SPD_IMGS[S.spd]||SPD_IMGS[1]};
-$('am').onclick=()=>{
-  let n=0,c;
-  while(c=S.cards.find(x=>x.k<3&&same(x).length>=3)){mergeOne(c);n++}
-  for(;;){
-    let found=null;
-    for(const x of S.cards.concat(S.lounge)){
-      if(x.k<3&&countMat(x.t,x.k)>=3){found=x;break}
-    }
-    if(!found)break;
-    const picks=S.lounge.filter(y=>y.t===found.t&&y.k===found.k).concat(S.cards.filter(y=>y.t===found.t&&y.k===found.k)).slice(0,3);
-    const wasOnField=picks.some(y=>S.cards.includes(y));
-    picks.forEach(dropAny);
-    S.merges++;
-    if(wasOnField&&S.cards.length<MAXC){summon(found.t,found.k+1)}
-    else{
+function runAutoMerge(mode){
+  let n=0;
+  if(mode==='same'){
+    let c;
+    while(c=S.cards.find(x=>x.k<=1&&same(x).length>=3)){mergeOne(c);n++}
+    for(;;){
+      let found=null;
+      for(const x of S.cards.concat(S.lounge)){
+        if(x.k<=1&&countMat(x.t,x.k)>=3){found=x;break}
+      }
+      if(!found)break;
+      const picks=S.lounge.filter(y=>y.t===found.t&&y.k===found.k).concat(S.cards.filter(y=>y.t===found.t&&y.k===found.k)).slice(0,3);
+      const wasOnField=picks.some(y=>S.cards.includes(y));
+      picks.forEach(dropAny);
+      S.merges++;
       const nk=found.k+1;
-      S.lounge.push({id:++S.cid,t:found.t,k:nk,h:null});
-      if(S.seen)S.seen[nk].add(found.t);
+      if(wasOnField&&S.cards.length<maxCards()){summon(found.t,nk)}
+      else{
+        S.lounge.push({id:++S.cid,t:found.t,k:nk,h:null});
+        if(S.seen)S.seen[nk].add(found.t);
+      }
+      n++;
     }
-    n++;
+  }else{
+    for(const k of [0,1]){
+      for(;;){
+        const pool=S.lounge.filter(y=>y.k===k).concat(S.cards.filter(y=>y.k===k));
+        if(pool.length<3)break;
+        const picks=pool.slice(0,3);
+        const wasOnField=picks.some(y=>S.cards.includes(y));
+        picks.forEach(dropAny);
+        S.merges++;
+        const nt=rn(5),nk=k+1;
+        if(wasOnField&&S.cards.length<maxCards()){summon(nt,nk)}
+        else{
+          S.lounge.push({id:++S.cid,t:nt,k:nk,h:null});
+          if(S.seen)S.seen[nk].add(nt);
+        }
+        n++;
+      }
+    }
   }
+  $('amModal').style.display='none';
   if(n){sfx.merge();renderCards();if($('loungeModal').style.display==='flex')renderLounge()}
-  S.msg=n?`🔀 휴게실 포함 ${n}번 자동 합성 완료!`:'전장·휴게실에 합성할 3장 세트가 없어요';
-};
+  S.msg=n?`🔀 ${mode==='same'?'동일 캐릭':'랜덤 3개'} 자동 합성 ${n}회 완료! (희귀까지)`:'전장·휴게실에 희귀 이하 합성 가능한 3장 세트가 없어요';
+}
+$('am').onclick=()=>{if(!S||S.over)return;$('amModal').style.display='flex'};
+$('amClose').onclick=()=>{$('amModal').style.display='none'};
+$('amModal').onclick=e=>{if(e.target===$('amModal'))$('amModal').style.display='none'};
+$('amSameBtn').onclick=()=>runAutoMerge('same');
+$('amFreeBtn').onclick=()=>runAutoMerge('free');
 $('re').onclick=init;
 
 
