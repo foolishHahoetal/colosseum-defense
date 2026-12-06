@@ -1358,13 +1358,14 @@ function prepareRound(r,keepEn=false){
   if(r>1&&r%10===1&&r<100)openAug();
 }
 
+const roundLimit=()=>S.r%10===0?25:20;
 function startBattle(){
   if(S.over||S.pause||S.phase!=='prep')return;
   if(S.r===1&&!S.us.length){S.msg='⚠️ 먼저 🎰 돌리기로 유닛을 소환하세요!';return}
   S.phase='battle';S.rt=0;S.prepT=0;
   renderPreview();
   sfx.horn();
-  S.msg=`⚔️ ${S.r}라운드 전투 시작! (20초)`;
+  S.msg=`⚔️ ${S.r}라운드 전투 시작! (${roundLimit()}초)`;
 }
 
 function renderPreview(){
@@ -1922,8 +1923,9 @@ function step(dt){
 
   if(S.en.length>=50){end(0,'overflow');return}
   if(S.us.length&&!S.us.some(u=>!u.dead)){end(0,'wipe');return}
-  if(S.phase==='battle'&&((!S.en.length&&!S.q.length)||S.rt>=20)){
-    if(S.r%10===0&&S.rt>=20&&(S.en.some(e=>e.boss&&!e.mini&&!e.dead)||S.q.some(q=>q.boss&&!q.mini))){end(0,'boss_timeout');return}
+  const lim=roundLimit();
+  if(S.phase==='battle'&&((!S.en.length&&!S.q.length)||S.rt>=lim)){
+    if(S.r%10===0&&S.rt>=lim&&(S.en.some(e=>e.boss&&!e.mini&&!e.dead)||S.q.some(q=>q.boss&&!q.mini))){end(0,'boss_timeout');return}
     const is100Win=(S.r>=100&&!S.en.length&&!S.q.length);
     if(S.r<100||is100Win){
       const cleared=(!S.en.length&&!S.q.length);
@@ -2063,7 +2065,7 @@ function hud(){
   $('gem').textContent=S.gems;
   $('tkt').textContent=S.tickets;
 
-  const pct=S.phase==='battle'?Math.min(100,(S.rt/20)*100):(S.r>1?Math.min(100,((10-S.prepT)/10)*100):0);
+  const pct=S.phase==='battle'?Math.min(100,(S.rt/roundLimit())*100):(S.r>1?Math.min(100,((10-S.prepT)/10)*100):0);
   $('bar').firstChild.style.width=Math.max(0,pct)+'%';
 
   const lc=S.reelLock.filter(Boolean).length,sc=spinCost();
